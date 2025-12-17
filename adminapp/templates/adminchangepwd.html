@@ -1,0 +1,30 @@
+{% extends 'adminbase.html '%}
+{% load static %}
+
+{% block admin %}
+<div class="row">
+    <div class="col-sm-12">
+        <h4>Change password</h4>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-8 mx-auto">
+        <div class="card p-4">
+            <form method="post">
+                {% csrf_token %}
+                <label for="n">Old Password</label>
+                <input type="text" name="oldpwd" id="n" class="form-control mt-2" required>
+                <label for="cn">New password</label>
+                <input type="text" name="newpwd" id="cn" class="form-control mt-2" required>
+                <label for="em">Confirm password</label>
+                <input type="emails" name="confirmpwd" id="em" class="form-control mt-2" required>
+                <button type="submit" class="btn btn-outline-success mt-3 form-control">Submit</button>
+
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

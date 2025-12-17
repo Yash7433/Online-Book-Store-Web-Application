@@ -1,0 +1,27 @@
+.anchor {
+  text-decoration: none;
+
+}
+
+.box:hover {
+
+  height: 20px;
+  width: 100px;
+  transition: transform 1.5s ease;
+  transform: translateX(55px);
+}
+
+.mycard {
+  transform: rotate(-20deg);
+  transition: 0.4s ease;
+}
+
+.card-form
+{
+transition: 0.3s ease;
+}
+
+.card-form:hover
+{
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.8);
+}

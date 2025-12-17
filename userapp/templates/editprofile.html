@@ -1,0 +1,38 @@
+{% extends 'userbase.html '%}
+{% block user %}
+<div class="row">
+    <div class="col-sm-12">
+        <h3>Edit Profile</h3>
+        <form method="post" class="row mt-4 g-3" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class=" col-sm-6">
+                <label for="n" class="form-label">Name</label>
+                <input type="text" name="name" id="n" class="form-control" value="{{user.name}}"/>
+
+            </div>
+             <div class=" col-sm-6">
+                <label for="cn" class="form-label">Contactno</label>
+                <input type="text" name="contactno" id="cn" class="form-control" value="{{user.contactno}}"/>
+                
+            </div>
+             <div class=" col-sm-6">
+                <label for="em" class="form-label">Email</label>
+                <input type="text" name="email" id="em" class="form-control" value="{{user.email}}" disabled/>
+                
+            </div>
+             <div class=" col-sm-6">
+                <label for="pic" class="form-label">Upload Profile</label>
+                <input type="file" name="profile" id="pic" class="form-control" value="{{user.name}}">
+            </div>
+             <div class=" col-sm-12">
+                <label for="add" class="form-label">Address</label>
+                <textarea name="address" id="add" class="form-control" >{{user.address}}</textarea>
+            </div>
+            <div class="text-center">
+                <button type="submit" class="btn btn-success">Save</button>
+            </div>
+        </form>
+    </div>
+    
+</div>
+{% endblock%}

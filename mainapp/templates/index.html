@@ -1,0 +1,455 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+HOME
+{% endblock %}
+
+{% block main %}
+<!-- video start -->
+<div class="row">
+    <div class="col-sm-12">
+        <video src="{% static 'img/bookvideo1.mp4' %}" muted loop autoplay height="650px" width="1500px"></video>
+    </div>
+    <!-- video end -->
+
+    <!-- secure payment start -->
+    <div class="row mt-5">
+        <div class="col-sm-11 mx-auto py-3 rounded shadow" style="background-color: #F7C6A3; text-align: center;">
+            <div class="row">
+                <div class="col-sm-3 ">
+                    <h3><i class="fa-solid fa-truck-fast" style="color: #C65D3B; text-align: center;"
+                            data-aos="fade-up"></i> Free Shipping
+                    </h3>
+                    <p>Order Over $100</p>
+                </div>
+                <div class="col-sm-3">
+                    <h3><i class="fa-solid fa-lock" style="color: #C65D3B; text-align: center;" data-aos="fade-up"></i>
+                        Secure Payment</h3>
+                    <p>100% Secure Payment</p>
+                </div>
+                <div class="col-sm-3 ">
+                    <h3><i class="fa-solid fa-arrow-rotate-left" style="color: #C65D3B; text-align: center;"
+                            data-aos="fade-up"></i> Easy
+                        Returns</h3>
+                    <p>10 Days Returns</p>
+                </div>
+                <div class="col-sm-3 ">
+                    <h3><i class="fa-solid fa-headset" style="color: #C65D3B; text-align: center;"
+                            data-aos="fade-up"></i> 24/7 Support
+                    </h3>
+                    <p>Call Us Anytime</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- secure payment end -->
+
+    <!-- trending book start -->
+    <div class="row mt-5">
+        <div class="col-sm-11 mx-auto">
+            <div class="row">
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+                <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;"
+                    data-aos="flip-left">
+                    <h3 style="font-family:Garamond, serif;"><b>Trending Books</b></h3>
+                </div>
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-11 mx-auto">
+                <section class="splide" id="trending" data-aos="fade-up">
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            {% for b in book %}
+                            <li class="splide__slide p-4 mt-5">
+                                <a href="{% url 'book_details' id=b.id %}" class="text-decoration-none text-dark">
+                                    <div class="card shadow card-form"
+                                        style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                        {% if b.cover_image.url %}
+                                        <img src="{{b.cover_image.url}}"
+                                            class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center"
+                                            alt="cover" height="300px">
+                                        {% else %}
+                                        <img src="" alt="cover image">
+                                        {% endif %}
+                                        <div class="card-body">
+                                            <h5 class="card-title text-center"
+                                                style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                                <b>{{b.title}}</b>
+                                            </h5>
+                                            <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                                &#x20b9; {{b.price}} <strike
+                                                    style="font-size: 15px;">&#x20b9;{{b.original_price}}</strike></p>
+                                            <div class="ms-4 mt-4">
+                                                <form action="{% url 'addtocart' id=b.id %}" method="post">
+                                                    {% csrf_token %}
+                                                    <button type="submit" class="btn ms-5  text-light shadow"
+                                                        style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <!-- trending book end -->
+
+    <!-- carousel start  -->
+    <div class="row mt-5 mx-auto">
+        <div class="col-sm-12 rounded" style="background-color: #E8B7A1;">
+            <div class="row">
+                <div class="col-sm-6" data-aos="fade-right">
+                    <section class="splide" id="offbook">
+                        <div class="splide__track">
+                            <ul class="splide__list">
+                                {% for o in offbook %}
+                                <li class="splide__slide">
+                                    {% if o.cover_image.url %}
+                                    <img src="{{o.cover_image.url}}" class="d-block w-50 mx-auto" alt="..."
+                                        height="400px">
+                                    {% endif%}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-sm-6" data-aos="fade-up">
+                    <h1 class="mt-5" style="font-family: 'Times New Roman', serif;"><b>YOUR FAVORITE BOOK ONLINE
+                            INSTANTLY</b></h1>
+                    <p class="mt-5">Discover all the books you were looking for our bookstore has something for
+                        everyone.
+                        <br>Shop with us today and discover the joy of reading You can develop by reading books it
+                        <br> is said to be wise because by reading book you can only.
+                    </p>
+                    <button type="button" class="btn mt-3 text-light shadow" style="background-color: #C65D3B;">Shop
+                        Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- carousel end  -->
+
+    <!-- new arrivals start -->
+    <div class="row mt-5">
+        <div class="col-sm-11 mx-auto">
+            <div class="row">
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+                <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;"
+                    data-aos="flip-left">
+                    <h3 style="font-family:Garamond, serif;"><b>New Arrivals</b></h3>
+                </div>
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-sm-11 mx-auto">
+            <section class="splide" id="new" data-aos="fade-up">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        {% for n in new_arrival %}
+                        <li class="splide__slide p-2">
+                            <a href="{% url 'book_details' id=n.id %}" class="text-decoration-none">
+                                <div class="card mb-3 shadow"
+                                    style="max-width: 540px; height: 200px; background-color: #F7C6A3;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            {% if n.cover_image.url %}
+                                            <img src="{{n.cover_image.url}}" class="mt-3 ms-3" alt="..." height="160px"
+                                                width="100px">
+                                            {% else %}
+                                            <img src="" alt="cover image">
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="card-body ms-2">
+                                                <h5 class="card-title mt-3" style="font-size: 25px;">{{n.title}}
+                                                </h5>
+                                                <p class="card-text mt-4" style="font-size: 25px;">
+                                                    &#x20b9; {{n.price}} <strike
+                                                        style="font-size: 15px;">&#x20b9;{{n.original_price}}</strike>
+                                                </p>
+                                                <div class="star" style="color: #C65D3B;">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star-half"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-11 mx-auto">
+            <section class="splide" id="new2" data-aos="fade-up">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        {% for n in new_arrival %}
+                        <li class="splide__slide p-2">
+                            <a href="" class="text-decoration-none">
+                                <div class="card mb-3 shadow"
+                                    style="max-width: 540px; height: 200px; background-color: #F7C6A3;">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            {% if n.cover_image.url %}
+                                            <img src="{{n.cover_image.url}}" class="mt-3 ms-3" alt="..." height="160px"
+                                                width="100px">
+                                            {% else %}
+                                            <img src="" alt="cover image">
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="card-body ms-2">
+                                                <h5 class="card-title mt-3" style="font-size: 25px;">{{n.title}}
+                                                </h5>
+                                                <p class="card-text mt-4" style="font-size: 25px;">
+                                                    &#x20b9; {{n.price}} <strike
+                                                        style="font-size: 15px;">&#x20b9;{{n.original_price}}</strike>
+                                                </p>
+                                                <div class="star" style="color: #C65D3B;">
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star"></i>
+                                                    <i class="fa-solid fa-star-half"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- new arrivals end -->
+
+    <!-- discount start -->
+    <div class="row mt-5 mx-auto rounded" style="background-color: #d9a66b;">
+        <div class="col-sm-7 text-center mt-5 py-5" data-aos="fade-right">
+            <h3 class="mt-4">Deal Of The Day</h3>
+            <h1 class="mt-4">Upto 70% Off </h1>
+            <p class="mt-4">Good news for you, if you buy any book on Saturday and Sunday you will get 70% off <br> and
+                also you will get
+                free delivery.</p>
+            <div class="btn mt-4 text-light shadow" style="background-color: #C65D3B;">Shop Now</div>
+        </div>
+        <div class="col-sm-5"><img src="{% static 'img/offbook.png' %}" alt="" height="500px" width="490px" class="ms-5"
+                data-aos="fade-up">
+        </div>
+    </div>
+    <!-- dicount end -->
+
+    <!-- client review start -->
+    <div class="row mt-5">
+        <div class="col-sm-11 mx-auto">
+            <div class="row">
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+                <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;"
+                    data-aos="flip-left">
+                    <h3 style="font-family:Garamond, serif;"><b>Client's Reviews</b></h3>
+                </div>
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-11 mx-auto mt-5" data-aos="fade-up">
+            <section class="splide" id="review">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide p-2">
+                            <div class="card w-100 shadow" style="background-color: #F7C6A3;">
+                                <div class="card-body">
+                                    <img src="{% static 'img/r4.png' %}" alt="" height="90px" width="90px"
+                                        style="border-radius: 45px; " class="mx-auto d-block">
+                                    <h5 class="card-title text-center mt-2">John</h5>
+                                    <p class="card-text text-center">The Website Is Good And Responsive, All The Book
+                                        Available
+                                        In This Website Are Original And Very Cheap, You Can Buy Them Comfortably.
+                                        Payment Also
+                                        Be Done Easily.
+                                    </p>
+
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide p-2">
+                            <div class="card w-100 shadow" style="background-color: #F7C6A3;">
+                                <div class="card-body">
+                                    <img src="{% static 'img/r2.png' %}" alt="" height="90px" width="90px"
+                                        style="border-radius: 45px; " class="mx-auto d-block">
+                                    <h5 class="card-title text-center mt-2">Oliveya</h5>
+                                    <p class="card-text text-center">The Website Is Good And Responsive, All The
+                                        Book Available
+                                        In This Website Are Original And Very Cheap, You Can Buy Them Comfortably.
+                                        Payment Also
+                                        Be Done Easily.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide p-2">
+                            <div class="card w-100 shadow" style="background-color: #F7C6A3;">
+                                <div class="card-body">
+                                    <img src="{% static 'img/r1.png' %}" alt="" height="90px" width="90px"
+                                        style="border-radius: 45px; " class="mx-auto d-block">
+                                    <h5 class="card-title text-center mt-2">Ava</h5>
+                                    <p class="card-text text-center">The Website Is Good And Responsive, All The Book
+                                        Available
+                                        In This Website Are Original And Very Cheap, You Can Buy Them Comfortably.
+                                        Payment Also
+                                        Be Done Easily.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide p-2">
+                            <div class="card w-100 shadow" style="background-color: #F7C6A3;">
+                                <div class="card-body">
+                                    <img src="{% static 'img/r5.png' %}" alt="" height="90px" width="90px"
+                                        style="border-radius: 45px; " class="mx-auto d-block">
+                                    <h5 class="card-title text-center mt-2">Joy</h5>
+                                    <p class="card-text text-center">The Website Is Good And Responsive, All The Book
+                                        Available
+                                        In This Website Are Original And Very Cheap, You Can Buy Them Comfortably.
+                                        Payment Also
+                                        Be Done Easily.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide p-2">
+                            <div class="card w-100 shadow" style="background-color: #F7C6A3;">
+                                <div class="card-body">
+                                    <img src="{% static 'img/r6.png' %}" alt="" height="90px" width="90px"
+                                        style="border-radius: 45px; " class="mx-auto d-block">
+                                    <h5 class="card-title text-center mt-2">Juliyana</h5>
+                                    <p class="card-text text-center">The Website Is Good And Responsive, All The Book
+                                        Available
+                                        In This Website Are Original And Very Cheap, You Can Buy Them Comfortably.
+                                        Payment Also
+                                        Be Done Easily.
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </div>
+    <!-- client review end -->
+
+    <!-- blogs start -->
+    <div class="row mt-5">
+        <div class="col-sm-11 mx-auto">
+            <div class="row">
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+                <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;"
+                    data-aos="flip-left">
+                    <h3 style="font-family:Garamond, serif;"><b>Our Blogs</b></h3>
+                </div>
+                <div class="col-sm-5 px-0">
+                    <hr>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-11 mx-auto mt-5" data-aos="fade-up">
+            <div class="splide" id="blog">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide p-3">
+                            <div class="card w-100 shadow" style="background-color: #E8B7A1;">
+                                <img src="{% static 'img/b3.jpg' %}" class="card-img-top" alt="...">
+                                <div class="card-body">
+                                    <h4 class="card-title">The Quiet Bookworm</h4>
+                                    <p class="card-text">Book Is Very Beneficial For Our Life. We Should Read A Book
+                                        Daily, Its
+                                        Sharpens The Mind. All The Successful People Of The World Read The Book Every
+                                        Day </p>
+                                    <a href="#" class="btn text-light shadow" style="background-color: #C65D3B;">Read
+                                        More</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide p-3">
+                            <div class="card w-100 shadow" style="background-color: #E8B7A1;">
+                                <img src="{% static 'img/b2.jpg' %}" class="card-img-top" alt="...">
+                                <div class="card-body">
+                                    <h4 class="card-title">The Quiet Bookworm</h4>
+                                    <p class="card-text">Book Is Very Beneficial For Our Life. We Should Read A Book
+                                        Daily, Its
+                                        Sharpens The Mind. All The Successful People Of The World Read The Book Every
+                                        Day </p>
+                                    <a href="#" class="btn text-light shadow" style="background-color: #C65D3B;">Read
+                                        More</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide p-3">
+                            <div class="card w-100 shadow" style="background-color: #E8B7A1;">
+                                <img src="{% static 'img/b1.jpg' %}" class="card-img-top" alt="...">
+                                <div class="card-body">
+                                    <h4 class="card-title">The Quiet Bookworm</h4>
+                                    <p class="card-text">Book Is Very Beneficial For Our Life. We Should Read A Book
+                                        Daily, Its
+                                        Sharpens The Mind. All The Successful People Of The World Read The Book Every
+                                        Day </p>
+                                    <a href="#" class="btn text-light shadow" style="background-color: #C65D3B;">Read
+                                        More</a>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- blog end -->
+</div>
+{% endblock %}

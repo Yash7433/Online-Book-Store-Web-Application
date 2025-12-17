@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% load static %}
+{% block title %}
+Login
+{% endblock %}
+{% block main %}
+<div class="row">
+    <div class="col-sm-6 mx-auto my-5" data-aos="fade-down">
+        {% if messages %}
+        {% for m in messages %}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{m}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        {% endfor %}
+        {% endif %}
+
+
+        <form method="post" class="shadow rounded-3" style="background-color: #F7C6A3;">
+            {% csrf_token%}
+            <div class="row">
+                <div class="col-sm-2 mx-auto mt-5"><i class="fa-solid fa-user fa-4x" style="color: #C65D3B;"></i></div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2 mx-auto my-3">
+                    <h3><b>Login</b></h3>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-8 mx-auto">
+                    <input type="text" class="form-control" name="username" placeholder="Username"> <br>
+                    <input type="password" class="form-control" name="password" placeholder="Password">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-8 mx-auto my-3">
+                    <div class="row">
+                        <div class="col-sm-6 "><input type="checkbox" name="" id=""> Remember me</div>
+                        <div class="col-sm-6 "><a href="#" class="anchor ms-5" style="color: black;">Forgot password
+                                ?</a> </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mx-auto my-4 text-center">
+                    <button type="submit" class="rounded-2"
+                        style="height: 40px; width: 200px; color:black ; background-color: #C65D3B;">Login </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

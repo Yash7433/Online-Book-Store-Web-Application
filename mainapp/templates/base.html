@@ -1,0 +1,441 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>
+    {% block title %}
+    {% endblock %}
+
+  </title>
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/splide.min.css'%}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body style="background-color: 2E1D4;">
+  <div class="container-fluid">
+
+
+    <!-- header start -->
+    <div class="row">
+      <div class="col-sm-11 mx-auto">
+        <div class="row">
+          <div class="col-sm-4 mt-3" data-aos="fade-right"><a href="/" class="logo anchor" style="color: #C65D3B; font-size: 30px;">
+              <img src="{% static 'img/vidya.webp' %}" alt="">
+            </a>
+          </div>
+
+
+          <div class="col-sm-4 mt-3">
+            <div class="input-group">
+              <div class="form-outline">
+                <input type="search" class="form-control" placeholder="Search here..."
+                  style="width: 390px; height: 50px;" />
+
+              </div>
+              <button type="button" class="btn " style="background-color:#C65D3B; color: #F2E1D4;">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-sm-2"></div>
+          <div class="col-sm-2  mt-4 ">
+            <a href="" class="anchor mx-2" style="color: #C65D3B;"><i class="fa-solid fa-heart fa-2x"
+                data-aos="fade-left"></i></a>
+
+            <a href="" class="anchor mx-2" style="color: #C65D3B;"><i class="fa-solid fa-cart-shopping fa-2x"
+                data-aos="fade-left"></i></a>
+            {% if userid %}
+            <div class="dropdown">
+              <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                {{userid}}
+              </button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{% url 'userdash' %}">Dashboard</a></li>
+                <li><a class="dropdown-item" href="{% url 'viewcart' %}">Cart</a></li>
+                <li><a class="dropdown-item" href="{% url 'userlogout' %}">Logout</a></li>
+              </ul>
+            </div>
+            {% else %}
+
+            <a href="{% url 'login' %}" class="btn text-light mb-3 ms-3" style="background-color: #C65D3B;" data-aos="fade-left">LogIn</a>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- header end -->
+
+    <!-- nav start -->
+    <div class="row ">
+      <div class="col-sm-12 p-0  ">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary ">
+          <div class="container-fluid   text-light" style="background-color: #C65D3B;  font-size: 18px; ">
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent" style="background-color: #C65D3B;">
+              <ul class="navbar-nav me-auto mb-2 mb-lg-0 mx-auto">
+                <li class="nav-item mx-2">
+                  <a class="nav-link active text-light" aria-current="page" href="{% url 'index' %}">Home</a>
+                </li>
+                <li class="nav-item mx-2">
+                  <a class="nav-link text-light" href="{% url 'categories' %}">Categories </a>
+                </li>
+
+                <li class="nav-item mx-2">
+                  <a class="nav-link text-light" href="{% url 'about' %}">About Us</a>
+                </li>
+
+                <li class="nav-item mx-2">
+                  <a class="nav-link text-light" href="{% url 'contact' %}">Contact Us </a>
+                </li>
+                <li class="nav-item mx-2">
+                  <a class="nav-link text-light" href="{% url 'register' %}">Register </a>
+                </li>
+
+
+
+              </ul>
+
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+
+    <!-- nav end -->
+    {% block main %}
+
+    {% endblock %}
+
+
+
+
+    <!-- footer start -->
+    <div class="row">
+      <div class="col-sm-12" style="background-color: grey;">
+        <!-- Footer -->
+
+
+
+        <!-- Section: Links  -->
+        <section class="">
+          <div class="container text-center text-md-start mt-5">
+            <!-- Grid row -->
+            <div class="row mt-3">
+              <!-- Grid column -->
+              <div class="col-sm-3  mx-auto mb-4 ">
+                <!-- Content -->
+                <h5 class="text-uppercase fw-bold mb-4">
+                  <i class=" me-3"></i>Our locations
+                </h5>
+                <div class="ms-4 ">
+
+                  <p>
+                  <div class="d-flex"><i class="fa-solid fa-location-dot me-2" style="color:#C65D3B;"></i>
+                    <div class="box w-100">
+                      India </div>
+                  </div>
+                  </p>
+                  <p>
+                  <div class="d-flex"><i class="fa-solid fa-location-dot me-2" style="color:#C65D3B;"></i>
+                    <div class="box w-100">USA </div>
+                  </div>
+                  </p>
+
+                  <p>
+                  <div class="d-flex"><i class="fa-solid fa-location-dot me-2" style="color:#C65D3B;"></i>
+                    <div class="box w-100">Russia </div>
+                  </div>
+                  </p>
+
+                  <p>
+                  <div class="d-flex"><i class="fa-solid fa-location-dot me-2" style="color:#C65D3B;"></i>
+                    <div class="box w-100">France </div>
+                  </div>
+                  </p>
+                  <p>
+                  <div class="d-flex"><i class="fa-solid fa-location-dot me-2" style="color:#C65D3B;"></i>
+                    <div class="box w-100">Japan </div>
+                  </div>
+                  </p>
+
+                </div>
+              </div>
+              <!-- Grid column -->
+
+              <!-- Grid column -->
+              <div class="col-sm-3 mx-auto mb-4">
+                <!-- Links -->
+                <h5 class="text-uppercase fw-bold mb-4">
+                  Quick links
+
+                </h5>
+                <div class="d-flex "><i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+
+                  <div class="box w-100  ">
+
+                    <a href="#!" class="text-reset  anchor ">Home</a>
+                  </div>
+                </div>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100">
+                    <a href="#!" class="text-reset anchor">Categories</a>
+                  </div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100">
+                    <a href="#!" class="text-reset anchor">About</a>
+                  </div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color:#C65D3B;"></i>
+                  <div class="box w-100">
+                    <a href="#!" class="text-reset anchor">Contact</a>
+                  </div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100">
+                    <a href="#!" class="text-reset anchor">Register</a>
+                  </div>
+                </div>
+                </p>
+
+              </div>
+              <!-- Grid column -->
+
+              <!-- Grid column -->
+              <div class="col-sm-3 mx-auto mb-4 ">
+                <!-- Links -->
+                <h6 class="text-uppercase fw-bold mb-4">
+                  Extra links
+                </h6>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100"><a href="#!" class="text-reset anchor">Account Info</a></div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100"><a href="#!" class="text-reset anchor">Ordered Items</a></div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100"><a href="#!" class="text-reset anchor">Privacy Policy</a></div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100"><a href="#!" class="text-reset anchor">Payment Method</a></div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex">
+                  <i class="fa-solid fa-arrow-right me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100"><a href="#!" class="text-reset anchor">Our
+                      Services</a></div>
+                </div>
+                </p>
+              </div>
+              <!-- Grid column -->
+
+              <!-- Grid column -->
+              <div class="col-sm-3  mx-auto mb-4 ">
+                <!-- Links -->
+                <h5 class="text-uppercase fw-bold mb-4">Contact Info</h5>
+
+                <p>
+                <div class="d-flex">
+                  <i class="fas fa-envelope me-2 fa-shake" style="color: #C65D3B;"></i>
+                  <div class="box w-100">yashkumar17082003@gmail.com</div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex"> <i class="fa-solid fa-phone fa-bounce me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100">+91 9517383566</div>
+                </div>
+                </p>
+                <p>
+                <div class="d-flex"><i class="fa-solid fa-phone fa-bounce me-2" style="color: #C65D3B;"></i>
+                  <div class="box w-100">+91 6346735763 </div>
+                </div>
+                <div class="d-flex mt-4" data-aos="fade-left">
+                  <a href="https://www.instagram.com/official_y.k._singh?igsh=MWg3bDJmNWY3ZTlrcg=="><i class="fa-brands fa-instagram fa-3x" style="color: #C65D3B;"></i></a>
+                  <i class="fa-brands fa-linkedin fa-3x" style="color: #C65D3B;"></i>
+                  <i class="fa-brands fa-square-twitter fa-3x" style="color: #C65D3B;"></i>
+                  <i class="fa-brands fa-square-facebook fa-3x" style="color: #C65D3B;"></i>
+                </div>
+                <div class="d-flex mt-4">
+
+                </div>
+                </p>
+
+              </div>
+              <!-- Grid column -->
+            </div>
+            <!-- Grid row -->
+          </div>
+
+        </section>
+        <!-- Section: Links  -->
+
+
+
+
+        </footer>
+        <!-- Footer -->
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="col-sm-12 p-4 bg-dark text-center " style="color: #F2E1D4;">
+        <h5>Created By <a class="text-reset fw-bold anchor" href="{% url 'self' %}"><span style="color: #C65D3B;">Yash
+              Kumar Singh</span></a>
+          | All Rights Reserved</h5>
+
+      </div>
+      <!-- Copyright -->
+    </div>
+    <!-- footer end -->
+
+
+
+
+  </div>
+  <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="{% static 'js/splide.min.js' %}"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script>
+    var splide = new Splide('#trending', {
+      type: 'loop',
+      perPage: 4,
+      perMove: 1,
+      autoplay: true,
+      breakpoints: {
+        1200: { perPage: 4 },
+        640: { perPage: 2 },
+        400: { perPage: 1 },
+      },
+    });
+
+    splide.mount();
+
+    var splide = new Splide('#new', {
+      type: 'loop',
+      perPage: 3,
+      perMove: 1,
+      autoplay: true,
+      breakpoints: {
+        1200: { perPage: 3 },
+        640: { perPage: 2 },
+        400: { perPage: 1 },
+      },
+
+    });
+
+    splide.mount();
+
+    var splide = new Splide('#new2', {
+      type: 'loop',
+      perPage: 3,
+      perMove: 1,
+      autoplay: true,
+      breakpoints: {
+        1200: { perPage: 3 },
+        640: { perPage: 2 },
+        400: { perPage: 1 },
+      },
+
+    });
+
+    splide.mount();
+
+    var splide = new Splide('#review', {
+      type: 'loop',
+      perPage: 3,
+      perMove: 1,
+      autoplay: true,
+      breakpoints: {
+        1200: { perPage: 3 },
+        640: { perPage: 2 },
+        400: { perPage: 1 },
+      },
+
+    });
+
+    splide.mount();
+
+    var splide = new Splide('#blog', {
+      type: 'loop',
+      perPage: 3,
+      perMove: 1,
+      autoplay: true,
+      breakpoints: {
+        1200: { perPage: 3 },
+        640: { perPage: 2 },
+        400: { perPage: 1 },
+      },
+
+    });
+
+    splide.mount();
+
+    var splide = new Splide('#offbook', {
+      type: 'loop',
+      direction: 'ttb',
+      height: '400px',
+      wheel: true,
+      autoplay: true,
+    });
+
+    splide.mount();
+
+    var splide = new Splide('#cat', {
+      type: 'loop',
+      perPage: 4,
+      perMove: 1,
+      autoplay: true,
+      breakpoints: {
+        1200: { perPage: 3 },
+        640: { perPage: 2 },
+        400: { perPage: 1 },
+      },
+
+    });
+
+    splide.mount();
+
+
+  </script>
+</body>
+
+</html>

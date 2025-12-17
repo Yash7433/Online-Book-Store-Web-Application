@@ -1,0 +1,521 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Categories
+{% endblock %}
+
+{% block main %}
+
+<div class="row mt-5">
+    <div class="col-sm-11 mx-auto">
+        <div class="row">
+            <div class="col-sm-4 px-0">
+                <hr>
+            </div>
+            <div class="col-sm-4 rounded px-0" style="background-color: #C65D3B; text-align: center;">
+                <h3 style="font-family:Garamond, serif;"><b>Featured Book By Categories</b></h3>
+            </div>
+            <div class="col-sm-4 px-0">
+                <hr>
+            </div>
+        </div>
+
+
+        <div class="row mt-5">
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+            <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;">
+                <h3 style="font-family:Garamond, serif;"><b>Self Awareness</b></h3>
+            </div>
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-11 mx-auto">
+                <div class="row mt-5">
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk1.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The God Of Small Things</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk1.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The God Of Small Things</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk1.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The God Of Small Things</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk1.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The God Of Small Things</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+            <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;">
+                <h3 style="font-family:Garamond, serif;"><b>Drama</b></h3>
+            </div>
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-11 mx-auto">
+                <div class="row mt-5">
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk2.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>A Suitable Boy</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk2.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>A Suitable Boy</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk2.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>A Suitable Boy</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk2.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>A Suitable Boy</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row mt-5">
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+            <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;">
+                <h3 style="font-family:Garamond, serif;"><b>Autobiography</b></h3>
+            </div>
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-11 mx-auto">
+                <div class="row mt-5">
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk3.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The White Tiger</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk3.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The White Tiger</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk3.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The White Tiger</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk3.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The White Tiger</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+            <div class="col-sm-2 rounded px-0" style="background-color: #C65D3B; text-align: center;">
+                <h3 style="font-family:Garamond, serif;"><b>Sci-Fi</b></h3>
+            </div>
+            <div class="col-sm-5 px-0">
+                <hr>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-11 mx-auto">
+                <div class="row mt-5">
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk4.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The Inheritance Of Loss</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk4.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The Inheritance Of Loss</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk4.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The Inheritance Of Loss</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="" class="text-decoration-none text-dark">
+                            <div class="card shadow card-form"
+                                style="width: 18rem; height: 31rem;background-color: #E8B7A1;">
+                                <img src="{% static 'img/bk4.jpg' %}"
+                                    class="card-img-top w-75 mx-auto mt-3 d-flex justify-content-center" alt="cover"
+                                    height="300px">
+                                <div class="card-body">
+                                    <h5 class="card-title text-center"
+                                        style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;">
+                                        <b>The Inheritance Of Loss</b>
+                                    </h5>
+                                    <p class="mt-4" style="font-size: 25px; text-align: center;">
+                                        &#x20b9; 499.00 <strike style="font-size: 15px;">&#x20b9;599.00</strike></p>
+                                    <div class="ms-4 mt-4">
+                                        <form action="" method="post">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn ms-5  text-light shadow"
+                                                style="background-color: #C65D3B; text-align: center;">Add To Cart
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock%}

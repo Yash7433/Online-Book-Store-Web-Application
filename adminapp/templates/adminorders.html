@@ -1,0 +1,28 @@
+{% extends 'adminbase.html '%}
+
+
+
+{% block admin %}
+<h3>View Orders</h3>
+
+<table class="table">
+    <tr>
+        <th>S.no.</th>
+        <th>Order ID</th>
+        <th>Order By</th>
+        <th>Ordeer At</th>
+        <th>Order Ammount</th>
+    </tr>
+    {% for x in orders %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{x.id}}</td>
+        <td>{{x.user.name}}</td>
+        <td>{{x.ordered_at}}</td>
+        <td>{{x.total_ammount}}</td>
+
+    </tr>
+
+    {% endfor %}
+</table>
+{% endblock %}

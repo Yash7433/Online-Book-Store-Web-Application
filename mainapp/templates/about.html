@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+About us
+{% endblock %}
+
+{% block main%}
+
+<div class="row mt-3">
+    <div class="col-sm-11 mx-auto">
+        <div class="row">
+            <div class="col-sm-4 px-0 py-3">
+                <hr>
+            </div>
+            <div class="col-sm-4 rounded px-0"
+                style="background-color: #C65D3B; display: flex; justify-content: center; align-items: center;" data-aos="flip-left">
+                <h3 style="font-family:Garamond, serif;"><b>About Our Bookstore</b></h3>
+            </div>
+            <div class="col-sm-4 px-0 py-3">
+                <hr>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 text-end" data-aos="fade-right">
+                <img src="{% static 'img/aboutb.png' %}" alt="" class="h-100 w-100">
+            </div>
+            <div class="col-sm-6" data-aos="fade-left">
+                <h2 class="mt-5" style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;"><b>Our Story</b></h2>
+                <hr>
+                <p style="font-size: large;">Founded in 2010, our online bookstore began as a small passion project
+                    between friends who shared a
+                    love for literature. What started as a modest collection of curated titles has grown into one of the
+                    most beloved destinations for book lovers worldwide.</p>
+                <h2 class="mt-5" style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;"><b>Our Mission</b></h2>
+                <hr>
+                <p style="font-size: large;">We believe in the transformative power of books. Our mission is to connect
+                    readers with stories that inspire, educate, and entertain, while supporting authors and publishers
+                    who create these wonderful works.</p>
+                <h2 class="mt-5" style="font-family: Dejavu Sans, Arial, Verdana, sans-serif;"><b>Our Mission</b></h2>
+                <hr>
+                <p style="font-size: large;"><i class="fa-solid fa-circle-check" style="color: #C65D3B;"></i>&nbsp;
+                    Carefully curated selection of over 100,000 titles</p>
+                <p style="font-size: large;"><i class="fa-solid fa-circle-check" style="color: #C65D3B;"></i>&nbsp;
+                    Competitive prices and regular promotions</p>
+                <p style="font-size: large;"><i class="fa-solid fa-circle-check" style="color: #C65D3B;"></i>&nbsp; Fast
+                    and reliable worldwide shipping</p>
+                <p style="font-size: large;"><i class="fa-solid fa-circle-check" style="color: #C65D3B;"></i>&nbsp;
+                    Expert recommendations from our book-loving staff</p>
+                <p style="font-size: large;"><i class="fa-solid fa-circle-check" style="color: #C65D3B;"></i>&nbsp;
+                    Eco-friendly packaging options</p>
+                    <div class="btn text-light mt-3 mb-5" style="background-color: #C65D3B;" >Get In Touch</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock%}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Contact US
+{% endblock %}
+
+{% block main %}
+<div class="row my-4">
+    <div class="col-sm-10 mx-auto">
+        <div class="row">
+            <div class="col-sm-5 px-0 py-3">
+                <hr>
+            </div>
+            <div class="col-sm-2 rounded px-0"
+                style="background-color: #C65D3B; display: flex; justify-content: center; align-items: center;"
+                data-aos="flip-left">
+                <h3 style="font-family:Garamond, serif;"><b>Contact Us</b></h3>
+            </div>
+            <div class="col-sm-5 px-0 py-3">
+                <hr>
+            </div>
+        </div>
+        <div class="row mt-5 mb-5 py-3 shadow rounded-3" >
+            <div class="col-sm-6" data-aos="fade-right">
+                {% if messages %}
+                {% for m in messages %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{m}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                {% endfor %}
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <label for="n">Name</label>
+                    <input type="text" name="name" id="n" class="form-control mt-2" required>
+                    <label for="cn">Contact NO</label>
+                    <input type="text" name="contactno" id="cn" class="form-control mt-2" required>
+                    <label for="em">Emails</label>
+                    <input type="emails" name="emails" id="em" class="form-control mt-2" required>
+                    <label for="sub">Subject</label>
+                    <input type="text" name="subject" id="sub" class="form-control mt-2" required>
+                    <label for="msg">Message</label>
+                    <input type="textarea" name="message" id="msg" class="form-control mt-2" required>
+
+                    <button type="submit" class="btn text-light mt-3 form-control"
+                        style="background-color:#C65D3B;">Send</button>
+
+                </form>
+            </div>
+            <div class="col-sm-6 text-center" data-aos="fade-left">
+                <img src="{% static 'img/contact.png' %}" alt="" height="400px" width="400px">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

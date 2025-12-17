@@ -1,0 +1,33 @@
+{% extends 'userbase.html '%}
+{% block user %}
+<div class="row">
+    <div class="col-sm-12">
+        <h3>My Profile</h3>
+    </div>
+    <div class="col-sm-4 mx-auto">
+        <div class="card shadow rounded-3">
+            <div class="text-center">
+                {% if user.profile %}
+                <img src="{{ user.profile.url }}" alt="" class="rounded-circle" width="150" height="150">
+                {% else %}
+                <img src="https://cdn-icons-png.flaticon.com/512/6596/6596121.png" alt="" class="rounded-circle" width="150" height="150">
+                {% endif %}
+                <h4>{{user.name}}</h4>
+            </div>
+            <hr>
+            <p class="text-center">
+                <strong>Contact No.</strong> : {{ user.contactno }}
+                <br>
+                <strong>Email</strong> : {{ user.email }}
+                <br>
+                <strong>Address</strong> : {{ user.address }}
+
+            </p>
+            <hr>
+            <div class="text-center">
+                <a href="{% url 'editprofile'%}" class="btn btn-success">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock%}
