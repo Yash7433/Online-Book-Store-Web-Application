@@ -11,7 +11,10 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-import os 
+import os
+from dotenv import load_dotenv 
+load_dotenv()
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -129,13 +132,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 
-STRIPE_SECRET_KEY = 'sk_test_51ROdy5EAMY5l3s7ngmVCUgChQdryMjzKxYYcnz6PAPp5FVug0LTpRn90xjE1riixMOv1lrHIpBOmImeErmMg7mx400S3ne1amz'
-STRIPE_PUBLISHABLE_KEY = 'your_publishable_key'
-
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY')
+STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY')
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'mediconnect7781@gmail.com'  
-EMAIL_HOST_PASSWORD = 'humeuddsljamrezr' 
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
